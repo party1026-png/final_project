@@ -1,0 +1,129 @@
+:root {
+  color-scheme: light;
+  --text: #25222a;
+  --muted: #625b68;
+  --line: #e8e4ea;
+  --focus: #5b4789;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: #fff;
+  color: var(--text);
+  font-family: "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  line-height: 1.55;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.page {
+  width: min(660px, calc(100% - 36px));
+  margin-inline: auto;
+  padding-block: clamp(30px, 4.7vw, 49px) 48px;
+}
+
+.page-header {
+  margin-bottom: clamp(28px, 4.7vw, 50px);
+  text-align: center;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: clamp(1.45rem, 3.6vw, 2.15rem);
+  font-weight: 550;
+  letter-spacing: 0.025em;
+  line-height: 1.35;
+}
+
+.track-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(16px, 2.8vw, 28px);
+}
+
+.track {
+  display: grid;
+  grid-template-columns: clamp(86px, 24vw, 148px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(11px, 2vw, 17px);
+  padding: clamp(12px, 2.5vw, 19px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 5px 18px #1f16290d;
+}
+
+.track-photo-link {
+  position: relative;
+  display: block;
+  border-radius: 11px;
+}
+
+.track-photo-link::after {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 50%;
+  background: #25222ae6;
+  color: #fff;
+  content: "▶";
+  font-size: 0.78rem;
+  pointer-events: none;
+}
+
+.track-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+.track-photo-link:hover .track-image {
+  filter: brightness(1.08);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.track-copy {
+  display: flex;
+  min-width: 0;
+  align-self: stretch;
+  flex-direction: column;
+}
+
+.track h2 {
+  margin: 0;
+  font-size: clamp(1.03rem, 2.8vw, 1.33rem);
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.track-feature {
+  font-size: 0.7em;
+  font-weight: 450;
+}
+
+.track-artist {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.track-description {
+  margin: 10px 0 8px;
+  font-size: 0.92rem;
+}
